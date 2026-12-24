@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dřevěnka | Sklad</title>
+  <style>
+    body { margin: 0; background: #f7f5ed; color: #173d32; font: 1.1rem/1.5 system-ui, sans-serif }
+    main { max-width: 56rem; margin: auto; padding: 6vh 6vw }
+    header { display: flex; align-items: center; gap: .7rem; font-size: 1.4rem; font-weight: bold }
+    h1 { font-size: clamp(2.4rem, 7vw, 5rem); letter-spacing: -.05em; line-height: 1.05; margin: 12vh 0 2rem }
+    section { border-top: 1px solid #becabe; padding: 1.2rem 0 }
+    h2, p { margin: 0 }
+    h2 { font-size: 1.25rem }
+    p { color: #496258 }
+    strong { color: #a23c10 }
+    footer { margin-top: 2rem; font-size: .95rem }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true">
+      <path fill="#de843f" d="M1 11 20 1 39 11 20 21Z"/>
+      <path fill="#28725b" d="M1 13 19 23V43L1 33Z"/>
+      <path fill="#173d32" d="M39 13 21 23V43L39 33Z"/>
+    </svg>
+    Dřevěnka
+  </header>
+  <h1>Přehled zásob</h1>
+  <div id="stock" aria-live="polite">Načítám zásoby…</div>
+  <footer>Doporučené množství k objednání vychází ze součtu zásob ve všech skladech.</footer>
+</main>
+<script src="/stock.js"></script>
+</body>
+</html>
