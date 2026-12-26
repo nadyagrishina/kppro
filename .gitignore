@@ -42,3 +42,9 @@ build/
 .env
 .env.*
 !.env.example
+
+# Dočasné soubory Microsoft Office
+~$*.docx
+
+# Local Git transfer files
+/.local-commits/
