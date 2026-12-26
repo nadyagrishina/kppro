@@ -17,7 +17,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.flyway.enabled=false",
         "spring.sql.init.mode=always",
         "spring.sql.init.schema-locations=classpath:db/migration/V1__schema.sql",
-        "spring.sql.init.data-locations=classpath:db/migration/V2__demo.sql"
+        "spring.sql.init.data-locations=classpath:db/migration/V2__demo.sql,classpath:db/migration/V3__sales.sql"
 })
 class MainTest {
     @Test
