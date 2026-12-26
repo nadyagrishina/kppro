@@ -589,6 +589,10 @@ meter::-webkit-meter-optimum-value {
         font-size: 26px;
     }
 
+    .compact-heading + .tools {
+        margin-top: 16px;
+    }
+
     .tools > * {
         flex: 1 1 100%;
     }
