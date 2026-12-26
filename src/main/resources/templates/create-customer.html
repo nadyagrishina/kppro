@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('customers')}"></header>
+        <main class="wrap">
+            <form class="edit-form" method="post" th:action="@{/customers}" th:object="${customer}">
+                <h1 th:text="${customer.id == null} ? 'Nový zákazník' : 'Upravit'"></h1>
+                <input type="hidden" th:field="*{id}" />
+                <label>
+                    Jméno
+                    <input th:field="*{name}" required />
+                </label>
+                <label>
+                    E-mail
+                    <input type="email" th:field="*{email}" required maxlength="254" />
+                </label>
+                <a href="/customers">Zpět</a>
+                <button>Uložit</button>
+            </form>
+        </main>
+    </body>
+</html>

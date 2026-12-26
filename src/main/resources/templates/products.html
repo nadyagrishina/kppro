@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('products')}"></header>
+        <main class="wrap">
+            <div class="bar compact-heading">
+                <h1>Produkty</h1>
+                <a class="button" href="/products/create">＋ Nový produkt</a>
+            </div>
+            <p th:replace="~{fragments :: error}"></p>
+            <div th:replace="~{fragments :: tools('products')}"></div>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produkt</th>
+
+                            <th>Kategorie</th>
+                            <th>Nákup</th>
+                            <th>Prodej</th>
+                            <th>Minimum</th>
+
+                            <th>Akce</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            th:each="p : ${products}"
+                            th:data-filter="${#strings.listJoin(p.categoryIds, ',')}"
+                        >
+                            <td>
+                                <span th:text="${p.name}"></span>
+                                <small th:text="${p.sku}"></small>
+                            </td>
+
+                            <td>
+                                <small
+                                    th:each="c : ${categories}"
+                                    th:if="${p.categoryIds.contains(c.id)}"
+                                    th:text="${c.name}"
+                                ></small>
+                            </td>
+                            <td th:text="${@format.money(p.purchasePrice)}"></td>
+                            <td th:text="${@format.money(p.salePrice)}"></td>
+                            <td th:text="|${p.minimumStock} ks|"></td>
+
+                            <td>
+                                <a class="light" th:href="@{/products/{id}/edit(id=${p.id})}">Upravit</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </body>
+</html>

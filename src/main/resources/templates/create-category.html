@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('categories')}"></header>
+        <main class="wrap">
+            <form class="edit-form" method="post" th:action="@{/categories}" th:object="${category}">
+                <h1 th:text="${category.id == null} ? 'Nová kategorie' : 'Upravit'"></h1>
+                <input type="hidden" th:field="*{id}" />
+                <label>
+                    Název
+                    <input th:field="*{name}" required />
+                </label>
+                <a href="/categories">Zpět</a>
+                <button>Uložit</button>
+            </form>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('movements')}"></header>
+        <main class="wrap">
+            <form
+                class="edit-form"
+                id="operation"
+                th:object="${movement}"
+                method="post"
+                action="/movements"
+            >
+                <div class="bar">
+                    <h1><span th:text="${title}"></span></h1>
+                    <a href="/movements">Zpět</a>
+                </div>
+                <input type="hidden" th:field="*{kind}" />
+                <label>
+                    Produkt
+                    <select th:field="*{productId}" required>
+                        <option
+                            th:each="p : ${products}"
+                            th:value="${p.id}"
+                            th:text="|${p.name} · ${p.sku}|"
+                            th:data-stock="${#strings.arrayJoin(balances[p.sku].warehouses.values().toArray(), ',')}"
+                        ></option>
+                    </select>
+                </label>
+                <label>
+                    Sklad
+                    <select th:field="*{warehouseId}" required>
+                        <option
+                            th:each="w : ${warehouses}"
+                            th:value="${w.id}"
+                            th:text="${w.name}"
+                        ></option>
+                    </select>
+                </label>
+                <small id="available"></small>
+                <label th:if="${transfer}">
+                    Cílový sklad
+                    <select th:field="*{destinationId}" required>
+                        <option
+                            th:each="w : ${warehouses}"
+                            th:value="${w.id}"
+                            th:text="${w.name}"
+                        ></option>
+                    </select>
+                </label>
+                <label>
+                    <span
+                        th:text="${adjustment} ? 'Skutečný počet po inventuře (ks)' : 'Počet kusů'"
+                    ></span>
+                    <input
+                        th:field="*{quantity}"
+                        required
+                        type="number"
+                        th:min="${adjustment} ? 0 : 1"
+                        max="2147483647"
+                    />
+                </label>
+                <label>
+                    Důvod
+                    <input th:field="*{reason}" required maxlength="300" />
+                </label>
+                <button id="confirm">Uložit</button>
+            </form>
+        </main>
+    </body>
+</html>

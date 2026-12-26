@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('orders')}"></header>
+        <main class="wrap">
+            <form class="edit-form" id="salesDialog" method="post" action="/orders">
+                <div class="bar">
+                    <h1>Nová objednávka</h1>
+                    <a href="/orders">Zpět</a>
+                </div>
+                <label>
+                    Zákazník
+                    <select name="customerId" required>
+                        <option value="">Vyberte zákazníka</option>
+                        <option
+                            th:each="c : ${customers}"
+                            th:value="${c.id}"
+                            th:text="|${c.name} · ${c.email}|"
+                        ></option>
+                    </select>
+                </label>
+                <div id="lines">
+                    <div class="orderLine">
+                        <label>
+                            Produkt
+                            <select name="productId" required>
+                                <option value="">Vyberte produkt</option>
+                                <option
+                                    th:each="p : ${products}"
+                                    th:value="${p.id}"
+                                    th:data-price="${p.salePrice}"
+                                    th:text="|${p.sku} · ${p.name} · ${balances[p.sku].total} ks · ${@format.money(p.salePrice)}|"
+                                ></option>
+                            </select>
+                        </label>
+                        <label>
+                            Počet
+                            <input
+                                name="quantity"
+                                type="number"
+                                value="1"
+                                min="1"
+                                max="2147483647"
+                                required
+                            />
+                        </label>
+                        <button class="light" type="button" data-remove aria-label="Odebrat položku">
+                            ×
+                        </button>
+                    </div>
+                </div>
+                <button type="button" id="addLine" class="light">＋ Přidat položku</button>
+                <h3 id="orderTotal"></h3>
+                <small>Přijetím objednávky se zboží ihned odečte ze skladů.</small>
+                <button id="submitSale">Přijmout objednávku</button>
+            </form>
+        </main>
+    </body>
+</html>

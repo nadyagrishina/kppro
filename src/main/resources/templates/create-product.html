@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('products')}"></header>
+        <main class="wrap">
+            <form class="edit-form" method="post" th:action="@{/products}" th:object="${product}">
+                <h1 th:text="${product.id == null} ? 'Nový produkt' : 'Upravit'"></h1>
+                <input type="hidden" th:field="*{id}" />
+                <label>
+                    Název
+                    <input th:field="*{name}" required />
+                </label>
+                <label>
+                    Popis
+                    <textarea th:field="*{description}"></textarea>
+                </label>
+                <label>
+                    Kód produktu
+                    <input th:field="*{sku}" maxlength="50" required />
+                </label>
+                <div class="prices">
+                    <label>
+                        Nákupní cena (Kč)
+                        <input th:field="*{purchasePrice}" type="number" step=".01" min="0" required />
+                    </label>
+                    <label>
+                        Prodejní cena (Kč)
+                        <input th:field="*{salePrice}" type="number" step=".01" min="0" required />
+                    </label>
+                </div>
+                <label>
+                    Minimální zásoba (ks)
+                    <input th:field="*{minimumStock}" type="number" min="0" max="2147483647" required />
+                </label>
+                <fieldset>
+                    <legend>Kategorie</legend>
+                    <div id="checks">
+                        <label th:each="c : ${categories}">
+                            <input type="checkbox" th:field="*{categoryIds}" th:value="${c.id}" />
+                            <span th:text="${c.name}"></span>
+                        </label>
+                    </div>
+                </fieldset>
+                <a href="/products">Zpět</a>
+                <button>Uložit</button>
+            </form>
+        </main>
+    </body>
+</html>

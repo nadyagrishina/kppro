@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('warehouses')}"></header>
+        <main class="wrap">
+            <div class="bar">
+                <h1>Sklady</h1>
+                <a class="button" href="/warehouses/create">＋ Nový sklad</a>
+            </div>
+            <p th:replace="~{fragments :: error}"></p>
+            <div th:replace="~{fragments :: actions}"></div>
+            <div th:replace="~{fragments :: tools('warehouses')}"></div>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sklad</th>
+                            <th>Popis</th>
+                            <th>Celkem</th>
+                            <th>Akce</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="w : ${warehouses}">
+                            <td th:text="${w.name}"></td>
+                            <td class="note" th:text="${w.description}"></td>
+                            <td th:text="|${totals[w.name]} ks|"></td>
+                            <td>
+                                <a class="light" th:href="@{/warehouses/{id}/edit(id=${w.id})}">
+                                    Upravit
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </body>
+</html>

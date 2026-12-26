@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('categories')}"></header>
+        <main class="wrap">
+            <div class="bar">
+                <h1>Kategorie</h1>
+                <a class="button" href="/categories/create">＋ Nová kategorie</a>
+            </div>
+            <p th:replace="~{fragments :: error}"></p>
+            <div th:replace="~{fragments :: tools('categories')}"></div>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kategorie</th>
+                            <th>Počet produktů</th>
+                            <th>Akce</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="c : ${categories}">
+                            <td th:text="${c.name}"></td>
+                            <td th:text="${counts[c.id] ?: 0}"></td>
+                            <td>
+                                <a class="light" th:href="@{/categories/{id}/edit(id=${c.id})}">
+                                    Upravit
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </body>
+</html>

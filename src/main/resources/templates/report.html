@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('report')}"></header>
+        <main class="wrap">
+            <div class="bar"><h1>Obrat po kategoriích</h1></div>
+            <p th:replace="~{fragments :: error}"></p>
+            <div id="summary">
+                <article>
+                    Obrat za měsíc
+                    <strong th:text="${@format.money(turnover)}"></strong>
+                </article>
+            </div>
+            <form id="period" class="tools" action="/report">
+                <select name="month" aria-label="Měsíc expedice">
+                    <option
+                        th:each="name, status : ${months}"
+                        th:value="${status.count}"
+                        th:selected="${status.count == month}"
+                        th:text="${name}"
+                    ></option>
+                </select>
+                <input
+                    id="year"
+                    name="year"
+                    th:value="${year}"
+                    type="number"
+                    min="1"
+                    max="9999"
+                    aria-label="Rok expedice"
+                    required
+                />
+                <button>Zobrazit</button>
+            </form>
+            <p th:if="${revenues.isEmpty()}">V tomto měsíci nebyla odeslána žádná objednávka.</p>
+            <p th:unless="${revenues.isEmpty()}">
+                Podle data expedice. Částka za produkt se dělí mezi jeho kategorie.
+            </p>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kategorie</th>
+                            <th>Obrat</th>
+                            <th>Podíl na obratu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="r : ${revenues}">
+                            <td th:text="${r.category}"></td>
+                            <td th:text="${@format.money(r.amount)}"></td>
+                            <td>
+                                <span th:text="${@format.share(r.amount, turnover)}"></span>
+                                <meter
+                                    th:attr="max=${turnover > 0 ? turnover : 1},value=${r.amount}"
+                                    th:aria-label="${r.category}"
+                                ></meter>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </body>
+</html>

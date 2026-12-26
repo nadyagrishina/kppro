@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('movements')}"></header>
+        <main class="wrap">
+            <div class="bar"><h1>Pohyby zásob</h1></div>
+            <p th:replace="~{fragments :: error}"></p>
+            <div th:replace="~{fragments :: actions}"></div>
+            <div th:replace="~{fragments :: tools('movements')}"></div>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Produkt</th>
+                            <th>Sklad</th>
+                            <th>Pohyb</th>
+                            <th>Změna</th>
+                            <th>Důvod</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            th:each="m : ${movements}"
+                            th:data-filter="${m.warehouseId}"
+                            th:data-reference="${m.transferId}"
+                        >
+                            <td th:text="${@format.date(m.occurredAt)}"></td>
+                            <td>
+                                <span th:text="${m.product}"></span>
+                                <small th:text="${m.sku}"></small>
+                            </td>
+                            <td th:text="${m.warehouse}"></td>
+                            <td>
+                                <span th:switch="${m.kind}">
+                                    <span th:case="'SALE'">Výdej</span>
+                                    <span th:case="'RECEIPT'">Příjem</span>
+                                    <span th:case="'TRANSFER'">Přesun</span>
+                                    <span th:case="'CANCELLATION'">Storno</span>
+                                    <span th:case="'ADJUSTMENT'">Inventura</span>
+                                </span>
+                                <small
+                                    th:if="${m.orderId != null}"
+                                    th:text="|Obj. ${m.orderId}|"
+                                ></small>
+                                <small
+                                    th:if="${m.transferId != null}"
+                                    th:title="${m.transferId}"
+                                    th:text="${#strings.substring(m.transferId.toString(),0,8)}"
+                                ></small>
+                            </td>
+                            <td
+                                th:class="${m.delta > 0 ? 'positive' : 'negative'}"
+                                th:text="${(m.delta > 0 ? '+' : '') + m.delta + ' ks'}"
+                            ></td>
+                            <td class="note" th:text="${m.reason}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('warehouses')}"></header>
+        <main class="wrap">
+            <form class="edit-form" method="post" th:action="@{/warehouses}" th:object="${warehouse}">
+                <h1 th:text="${warehouse.id == null} ? 'Nový sklad' : 'Upravit'"></h1>
+                <input type="hidden" th:field="*{id}" />
+                <label>
+                    Název
+                    <input th:field="*{name}" required />
+                </label>
+                <label>
+                    Popis
+                    <textarea th:field="*{description}"></textarea>
+                </label>
+                <a href="/warehouses">Zpět</a>
+                <button>Uložit</button>
+            </form>
+        </main>
+    </body>
+</html>

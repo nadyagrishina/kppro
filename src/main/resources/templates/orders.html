@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('orders')}"></header>
+        <main class="wrap">
+            <div class="bar compact-heading">
+                <h1>Objednávky</h1>
+                <a class="button" href="/orders/create">＋ Nová objednávka</a>
+            </div>
+            <p th:replace="~{fragments :: error}"></p>
+            <div th:replace="~{fragments :: tools('orders')}"></div>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Číslo</th>
+                            <th>Zákazník a položky</th>
+                            <th>Celkem</th>
+                            <th>Stav</th>
+                            <th>Akce</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="o : ${orders}" th:data-filter="${o.status}">
+                            <td>
+                                <span th:text="|#${o.id}|"></span>
+                                <small th:text="${@format.date(o.createdAt)}"></small>
+                            </td>
+                            <td>
+                                <span th:text="${o.customer}"></span>
+                                <small
+                                    th:each="line : ${o.lines}"
+                                    th:text="|${line.product} · ${line.quantity} × ${@format.money(line.price)}|"
+                                ></small>
+                            </td>
+                            <td th:text="${@format.money(o.total)}"></td>
+                            <td>
+                                <span
+                                    class="status"
+                                    th:classappend="${o.status}"
+                                    th:text="${statuses[o.status]}"
+                                ></span>
+                            </td>
+                            <td>
+                                <form
+                                    class="actions"
+                                    method="post"
+                                    th:if="${o.status == 'ACCEPTED' or o.status == 'PAID'}"
+                                >
+                                    <button
+                                        th:if="${o.status == 'ACCEPTED'}"
+                                        th:formaction="|/orders/${o.id}/PAID|"
+                                    >
+                                        Zaplaceno
+                                    </button>
+                                    <button
+                                        th:if="${o.status == 'PAID'}"
+                                        th:formaction="|/orders/${o.id}/SHIPPED|"
+                                    >
+                                        Odeslat
+                                    </button>
+                                    <button class="light" th:formaction="|/orders/${o.id}/CANCELLED|">
+                                        Stornovat
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </body>
+</html>

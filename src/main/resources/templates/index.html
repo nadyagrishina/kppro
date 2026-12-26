@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments :: head}"></head>
+    <body>
+        <header th:replace="~{fragments :: header('overview')}"></header>
+        <main class="wrap">
+            <div class="bar">
+                <h1>Přehled zásob</h1>
+                <a class="button" href="/products/create">＋ Nový produkt</a>
+            </div>
+            <p th:replace="~{fragments :: error}"></p>
+            <div id="summary">
+                <article>
+                    Celkem na skladě
+                    <strong th:text="|${total} ks|"></strong>
+                </article>
+                <article th:each="w : ${warehouses}">
+                    <span th:text="${w.name}"></span>
+                    <strong th:text="|${totals[w.name]} ks|"></strong>
+                </article>
+                <button id="low">
+                    Pod minimem ↗
+                    <strong th:text="${low}"></strong>
+                </button>
+            </div>
+            <div th:replace="~{fragments :: tools('overview')}"></div>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produkt</th>
+
+                            <th th:each="w : ${warehouses}" th:text="${w.name}"></th>
+                            <th>Celkem</th>
+                            <th>Doobjednat</th>
+
+                            <th>Akce</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            th:each="p : ${products}"
+                            th:with="balance=${balances[p.sku]}"
+                            th:data-filter="${balance.toOrder > 0 ? 'low' : ''}"
+                        >
+                            <td>
+                                <span th:text="${p.name}"></span>
+                                <small th:text="${p.sku}"></small>
+                            </td>
+
+                            <td th:each="w : ${warehouses}" th:text="${balance.warehouses[w.name]}"></td>
+                            <td th:text="|${balance.total} ks|"></td>
+                            <td>
+                                <mark
+                                    th:if="${balance.toOrder > 0}"
+                                    th:text="|${balance.toOrder} ks|"
+                                ></mark>
+                                <span th:unless="${balance.toOrder > 0}">–</span>
+                            </td>
+
+                            <td>
+                                <a class="light" th:href="@{/products/{id}/edit(id=${p.id})}">Upravit</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </body>
+</html>
